@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAAVE - Traditional Juttis</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cinzel Decorative", serif;
+        overflow-x: hidden;
+      }
+
+      /* Header Styles */
+      header {
+        background: #556b2f;
+        padding: 20px 0;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 40px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        animation: fadeInLeft 1s ease-out;
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .logo-icon {
+        width: 60px;
+        height: 60px;
+        background: none;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: none;
+      }
+
+      .logo-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .logo-text {
+        font-size: 48px;
+        font-weight: bold;
+        color: #1b1b1b;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        letter-spacing: 2px;
+        font-family: "Cinzel Decorative", serif;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 40px;
+        animation: fadeInRight 1s ease-out;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      nav a {
+        color: #222;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 5px;
+      }
+
+      nav a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: #ff9933;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      nav a:hover::before {
+        width: 100%;
+      }
+
+      nav a:hover {
+        background: rgba(0, 0, 0, 0.06);
+        transform: translateY(-3px);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 80px 60px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Background video */
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.85;
+        filter: none !important;
+      }
+
+      /* Ensure hero text stays above the video */
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-content {
+        text-align: left;
+        max-width: 600px;
+        position: relative;
+        z-index: 2;
+        animation: fadeInUp 1s ease-out;
+        margin-left: -20px;
+      }
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        height: 100%;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 30px;
+        font-weight: 900;
+        color: #111;
+        letter-spacing: -1px;
+        margin-bottom: 25px;
+        text-shadow: none;
+      }
+      .hero-box {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px);
+        padding: 50px 60px;
+        border-radius: 25px;
+        max-width: 450px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      @keyframes textGlow {
+        0%,
+        100% {
+          text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        50% {
+          text-shadow: 4px 4px 20px rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      .hero p {
+        font-size: 28px;
+        color: #fff;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 18px 50px;
+        background: #111;
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: bold;
+        border-radius: 50px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        background: #333;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .cta-button span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Products Section */
+      .products {
+        padding: 80px 40px;
+        background: linear-gradient(135deg, #ff9933 0%, #ff6600 100%);
+        margin-top: -20px;
+      }
+
+      .products h2 {
+        text-align: center;
+        font-size: 48px;
+        color: #ffffff;
+        margin-bottom: 60px;
+        animation: fadeInUp 1s ease-out;
+        font-family: "Cinzel Decorative", serif;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .product-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        animation: fadeInUp 1s ease-out;
+        animation-fill-mode: both;
+      }
+
+      .product-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .product-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .product-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-15px) scale(1.03);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, #ff9933, #ff6600);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        transition: all 0.4s ease;
+      }
+
+      .product-card:hover .product-image {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .product-card h3 {
+        font-size: 26px;
+        color: #1b5e20;
+        margin-bottom: 10px;
+        font-family: "Cinzel Decorative", serif;
+      }
+
+      .product-card p {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      .product-price {
+        font-size: 24px;
+        color: #cc3300;
+        font-weight: bold;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #556b2f 0%, #556b2f 100%);
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      footer p {
+        font-size: 18px;
+      }
+
+      /* Decorative Elements */
+      .decoration {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      @media (max-width: 768px) {
+        .nav-container {
+          flex-direction: column;
+          gap: 15px;
+          padding: 0 20px;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .logo-text {
+          font-size: 32px;
+        }
+
+        .hero {
+          padding: 20px;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .hero-box {
+          padding: 25px 30px;
+          border-radius: 15px;
+          margin: 0 auto;
+        }
+
+        .hero-content {
+          margin-left: 0 !important;
+          align-items: center !important;
+          text-align: center !important;
+        }
+
+        .hero h1 {
+          font-size: 30px;
+        }
+
+        .cta-button {
+          padding: 14px 35px;
+          font-size: 18px;
+          border-radius: 40px;
+        }
+
+        .products {
+          padding: 60px 20px;
+        }
+
+        .products h2 {
+          font-size: 34px;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .product-card {
+          padding: 20px;
+        }
+
+        .product-card h3 {
+          font-size: 22px;
+        }
+
+        .product-card p {
+          font-size: 14px;
+        }
+
+        .product-price {
+          font-size: 20px;
+        }
+
+        .big-branding h1 {
+          font-size: 60px;
+          letter-spacing: 8px;
+        }
+      }
+
+      /* Big Branding Section */
+      .big-branding {
+        height: 100px;
+        width: 100%;
+        padding: 120px 20px;
+        background: linear-gradient(135deg, #556b2f 0%, #556b2f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .big-branding h1 {
+        font-size: 120px;
+        font-weight: 1000;
+        letter-spacing: 20px;
+        color: rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        text-align: center;
+        user-select: none;
+        font-family: "Cinzel Decorative", serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="3d_icon.png" alt="Kaave Logo" class="logo-img" />
+          </div>
+          <div class="logo-text">KAAVE</div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <!-- Background Video -->
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content hero-left hero-box">
+        <h1>Traditional Juttis Collection</h1>
+        <a href="#products" class="cta-button"><span>Shop Now</span></a>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <h2>Featured Collections</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="big-branding">
+      <h1>KAAVE</h1>
+    </section>
+
+    <footer>
+      <p>Crafted with ❤️ in Punjab</p>
+    </footer>
+
+    <canvas id="goldParticles" class="particles"></canvas>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Product card parallax effect
+      document.querySelectorAll(".product-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.03)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      // Scroll reveal animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".product-card").forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Load products from Google Sheets API
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbyToQmJgVLnmI7DvbTQqWnJeNyMUDK1y6nDKtOjJYf4Fd8hEqWhhahazy1uCTDRf-Y45g/exec";
+
+      async function loadProducts() {
+        try {
+          const res = await fetch(API_URL);
+          const data = await res.json();
+
+          const homeProducts = data.slice(0, 3); // first 3 for homepage
+          const container = document.getElementById("productGrid");
+
+          container.innerHTML = "";
+
+          homeProducts.forEach((product) => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+              <div class="product-image" style="background:none;">
+                <img src="${product.ImageURL}" style="width:100%; height:250px; border-radius:15px; object-fit:cover;">
+              </div>
+              <h3>${product.Name}</h3>
+              <p>${product.Description}</p>
+              <div class="product-price">₹${product.Price}</div>
+            `;
+            container.appendChild(card);
+          });
+        } catch (error) {
+          console.error("Error loading products:", error);
+        }
+      }
+
+      loadProducts();
+      // Floating premium gold particles
+      const canvas = document.getElementById("goldParticles");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 3 + 1,
+          speedX: Math.random() * 0.6 - 0.3,
+          speedY: Math.random() * 0.6 - 0.3,
+          opacity: Math.random() * 0.5 + 0.3,
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 215, 0, ${p.opacity})`;
+          ctx.fill();
+
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
+</html>
